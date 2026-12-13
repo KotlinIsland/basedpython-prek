@@ -15,7 +15,8 @@ hooks = [
 ]
 ```
 
-each tag of this repository runs the basedpython release of the same version
+each tag of this repository runs the basedpython release of the same version, and a new release is
+tagged here within the hour, by `mirror.py`
 
 ## buff
 

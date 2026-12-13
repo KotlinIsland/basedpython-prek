@@ -1,0 +1,49 @@
+name: mirror
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: basedpython version to mirror, every newer release when empty
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: mirror
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # the push below needs them
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: set git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: mirror basedpython
+        id: mirror
+        env:
+          VERSION: ${{ inputs.version }}
+        run: uv run mirror.py ${VERSION:+--version "$VERSION"}
+
+      # main and the tags go up together, so a tag never points at a commit main lacks
+      - name: push main and the tags
+        if: steps.mirror.outputs.tag_refs != ''
+        env:
+          TAG_REFS: ${{ steps.mirror.outputs.tag_refs }}
+        run: |
+          read -r -a tags <<< "$TAG_REFS"
+          git push --atomic origin HEAD:refs/heads/main "${tags[@]}"
