@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/j178/prek/main/prek-hooks.schema.json
+
+# prek reads its hook manifests from this file name; there is no other one
+
+# `.by` and `.byi` carry no file-type tag, so every hook selects its files by
+# extension rather than by `types`
+
+- id: buff-check
+  name: buff check
+  description: lint basedpython and python sources with buff
+  entry: buff check --force-exclude
+  language: python
+  files: \.(by|byi|py|pyi|ipynb)$
+  require_serial: true
+
+- id: buff-format
+  name: buff format
+  description: format basedpython and python sources with buff
+  entry: buff format --force-exclude
+  language: python
+  files: \.(by|byi|py|pyi|ipynb)$
+  require_serial: true
+
+# prek runs a hook with the hook's own environment activated, and `by` would
+# resolve imports against that one. `uv run` syncs the project's environment
+# instead, and `--with` layers this release of `by` over it
+#
+# a change to one file can cause a diagnostic in another that imports it, and a
+# deletion can too, so the whole project is checked on every commit
+- id: by-check
+  name: by check
+  description: type check the project with by
+  entry: uv run --quiet --with basedpython==0.0.8 by check
+  language: python
+  pass_filenames: false
+  always_run: true
+  require_serial: true
