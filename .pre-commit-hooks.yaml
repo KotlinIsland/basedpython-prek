@@ -30,7 +30,7 @@
 - id: by-check
   name: by check
   description: type check the project with by
-  entry: uv run --quiet --with basedpython==0.0.8 by check
+  entry: uv run --quiet --with basedpython==0.0.9 by check
   language: python
   pass_filenames: false
   always_run: true
