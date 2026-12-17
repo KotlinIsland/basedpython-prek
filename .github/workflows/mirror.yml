@@ -37,6 +37,7 @@ jobs:
         id: mirror
         env:
           VERSION: ${{ inputs.version }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: uv run mirror.py ${VERSION:+--version "$VERSION"}
 
       # main and the tags go up together, so a tag never points at a commit main lacks

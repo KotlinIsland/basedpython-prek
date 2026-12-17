@@ -1,7 +1,7 @@
 # basedpython-prek
 
 [prek](https://github.com/j178/prek) hooks for [basedpython](https://github.com/KotlinIsland/basedpython):
-`buff check`, `buff format` and `by check`, from the prebuilt `basedpython` wheel
+`buff check`, `buff format` and `by check`, from the prebuilt basedpython release
 
 ```toml
 # prek.toml
@@ -18,6 +18,11 @@ hooks = [
 each tag of this repository runs the basedpython release of the same version, and a new release is
 tagged here within the hour, by `mirror.py`
 
+a hook's first run downloads that release's build for the platform from the
+[basedpython releases](https://github.com/KotlinIsland/basedpython/releases), checks it against the
+sha256 this repository pins for it, and keeps it in the hook's environment, so later runs need no
+network. there are builds for linux (glibc and musl), macos and windows
+
 ## buff
 
 `buff-check` and `buff-format` read `.by`, `.byi`, `.py`, `.pyi` and `.ipynb` files. run
@@ -28,9 +33,8 @@ tagged here within the hour, by `mirror.py`
 `by-check` type checks the project against the project's own environment, so every dependency
 declared in its `pyproject.toml` resolves, and nothing needs repeating in the hook's
 `additional_dependencies`. it runs `by check` through [uv](https://github.com/astral-sh/uv): `uv run`
-locks and syncs the project, and `by` runs from an overlay on top of it, at this repository's
-version. like any `uv run`, that can create or update `uv.lock` and the project's virtual
-environment
+locks and syncs the project, and runs this repository's version of `by` in it. like any `uv run`,
+that can create or update `uv.lock` and the project's virtual environment
 
 the whole project is checked, on every commit: a change to `b.by` can cause a diagnostic in `a.by`,
 which imports it, and so can deleting it. which files `by` reports on is set in the project's own

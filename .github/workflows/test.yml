@@ -1,0 +1,58 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  # each runner downloads the archive its platform resolves to, from the release `_release.py`
+  # pins, and runs both executables and the `by-check` entry from it
+  hooks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: run buff and by
+        shell: bash
+        run: |
+          uvx --from . buff --version
+          uvx --from . by --version
+
+      - name: run by-check on a project
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/project"
+          cd "$RUNNER_TEMP/project"
+          printf '[project]\nname = "p"\nversion = "0"\nrequires-python = ">=3.9"\ndependencies = ["attrs"]\n' > pyproject.toml
+          printf 'import attrs\n\nprint(attrs.__name__)\n' > m.py
+          uvx --from "$GITHUB_WORKSPACE" basedpython-prek-by-check
+
+  # a javascript action can't run in an alpine container, so the musl build is run under docker
+  musl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: run buff and by on alpine
+        run: |
+          docker run --rm --volume "$PWD:/repo" ghcr.io/astral-sh/uv:alpine \
+            sh -c 'uvx --from /repo buff --version && uvx --from /repo by --version'
