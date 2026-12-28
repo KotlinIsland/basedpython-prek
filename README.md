@@ -7,7 +7,7 @@
 # prek.toml
 [[repos]]
 repo = "https://github.com/KotlinIsland/basedpython-prek"
-rev = "v0.0.9"
+rev = "v0.0.10"
 hooks = [
   { id = "by-lint", args = ["--fix"] },
   { id = "by-format" },

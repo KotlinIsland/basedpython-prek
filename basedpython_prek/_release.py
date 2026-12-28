@@ -1,23 +1,23 @@
 """the basedpython release these hooks run, which `mirror.py` rewrites for each new one"""
 
 REPOSITORY = "KotlinIsland/basedpython"
-VERSION = "0.0.9"
+VERSION = "0.0.10"
 SHA256 = {
-    "basedpython-aarch64-apple-darwin.tar.gz": "a0a3f8a064c2c3695e9341446d90603978693ebe6c6da383762e9b17c946a0b5",
-    "basedpython-aarch64-pc-windows-msvc.zip": "5bb351a79a90977488656de6d4e6f230a2917a60ef879728ce0bca14f4292294",
-    "basedpython-aarch64-unknown-linux-gnu.tar.gz": "cbd582b6af46e6ce2959db85f3c9718a2eae66eb6b30f2f2d8845eda1b82006a",
-    "basedpython-aarch64-unknown-linux-musl.tar.gz": "38fa8382ba0b7cd1877d32593afb42b1e863fed4263e1cc5ad158afac2a5f2e5",
-    "basedpython-arm-unknown-linux-musleabihf.tar.gz": "9097755810fc7395183f9e15350e0faf6ce0aa52afa7eb0136ccb6a0cb4018b7",
-    "basedpython-armv7-unknown-linux-gnueabihf.tar.gz": "dd3e2d5257034f0d7c3a91a3ca7dae611cc5d315eed8129ae46cbb99037b2f3d",
-    "basedpython-armv7-unknown-linux-musleabihf.tar.gz": "a561808220480206bafdf00bfc28c42e56eabff2a8662e3515d38d603b4bfacd",
-    "basedpython-i686-pc-windows-msvc.zip": "b4aa15373805b781cf302205b2c0075bfdd71468d4b2f2249618a3a55fc9288c",
-    "basedpython-i686-unknown-linux-gnu.tar.gz": "36096235fd0a35db247996ea8cd6ce75c4ad94775537cece22f8dc856b91b2b8",
-    "basedpython-i686-unknown-linux-musl.tar.gz": "fea520db52b07be90faff904afe30b3fab83303d939c6ca89fd1ae54fbb42928",
-    "basedpython-powerpc64le-unknown-linux-gnu.tar.gz": "9c5d2320f518cc0f713fef20a1a8898f28d47c0dad48376d96e89bf245f7f9e3",
-    "basedpython-riscv64gc-unknown-linux-gnu.tar.gz": "285755d1fb0bfe457b8981354df3a0852759756350ac878dd6647caa4d5aae02",
-    "basedpython-s390x-unknown-linux-gnu.tar.gz": "8dceefd70624fc53779f5b857a9c4c81d5813ddb391f7d3f7163cb6adef63363",
-    "basedpython-x86_64-apple-darwin.tar.gz": "319412f92719838213328f999dfd757475c24025e4db32813a07e8a24a9ecd3e",
-    "basedpython-x86_64-pc-windows-msvc.zip": "97e646f76b47452d40c0ab0516b086ff7e064ab8b8b1c810ce36810207b4153c",
-    "basedpython-x86_64-unknown-linux-gnu.tar.gz": "44b3bf2d1f61d9073087f434d1abc2e84a7649dcb15554692914b7d4b3dc9358",
-    "basedpython-x86_64-unknown-linux-musl.tar.gz": "2f2fe810962da1aef4b6166d24e79693ad75ff83a44aa4afb24adece2a550c2c",
+    "basedpython-aarch64-apple-darwin.tar.gz": "e22993f8f8280b7eb5a560b3ad4cdc98465862cfa55b097823a8261f2e04f3ee",
+    "basedpython-aarch64-pc-windows-msvc.zip": "313c819be0b836cd0bb102891d7fa37c2e57b250833d5ce005211f3c4642b404",
+    "basedpython-aarch64-unknown-linux-gnu.tar.gz": "d0fcedd555b582caba86933cf41700be441954ab5855da81b51e7d6e9f1e145f",
+    "basedpython-aarch64-unknown-linux-musl.tar.gz": "4046d8eb890a1550983fd07e6aa2ba96af215bc1d43f97c29f1513d4a2e5a1a3",
+    "basedpython-arm-unknown-linux-musleabihf.tar.gz": "43ab210bcd32f5bd542a094d1afbdfcbe5e34992464b559cba942616702c1561",
+    "basedpython-armv7-unknown-linux-gnueabihf.tar.gz": "8478c0f32d6dc633b860809f9a39c13f7bf853b6822897c6c02a5464a4305640",
+    "basedpython-armv7-unknown-linux-musleabihf.tar.gz": "90e52c4c11899207b38939e1f0cf8db742fc4acff09fa6df04d3784229c81e33",
+    "basedpython-i686-pc-windows-msvc.zip": "64bdb102e0e2ab891fb18156b82608353fbaebdc1b767a870e18e931f11255cf",
+    "basedpython-i686-unknown-linux-gnu.tar.gz": "3cf611cd640619bcbf6e94bc05f80a5798762af838022659a08a6bfa32992259",
+    "basedpython-i686-unknown-linux-musl.tar.gz": "90e150639a1f8dad02fc69b46d98cdaf3d254b2c1c4e89f337629e269ca5cf16",
+    "basedpython-powerpc64le-unknown-linux-gnu.tar.gz": "84bee6880ecf103285d8aae5766c7c2310f6b40d6a0b8f582d707504891b355f",
+    "basedpython-riscv64gc-unknown-linux-gnu.tar.gz": "e3af71379671e9588d15bc55dbf064eb5ca5ccda3e574f7d0796192ec0f3f149",
+    "basedpython-s390x-unknown-linux-gnu.tar.gz": "a84f9cf5610aa27f138968617eeb9e5718b35486862db336087a7a17c7a2b58a",
+    "basedpython-x86_64-apple-darwin.tar.gz": "a3460a00ee14b3a5305c282811cebb56b5e4d73ee79eabef8096694e938ffa23",
+    "basedpython-x86_64-pc-windows-msvc.zip": "13f51dfabe5f9909e5f4acd0a24f8d87855134448fa6e136f7541cfb5efff123",
+    "basedpython-x86_64-unknown-linux-gnu.tar.gz": "1b7614a149dc9ab844d3d48c139f02a601f18bf81522ab5e8bdb12e95f99d396",
+    "basedpython-x86_64-unknown-linux-musl.tar.gz": "025c3c79293d076048e98b1e1fc8859e4660bd9c9dbb0bd042f76608d6d5ec73",
 }
