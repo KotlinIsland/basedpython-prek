@@ -1,4 +1,4 @@
-"""run `buff` and `by` from the basedpython release this hook repository pins
+"""run `by` from the basedpython release this hook repository pins
 
 the first run downloads the release archive for the platform from the basedpython github
 release, checks it against the checksum pinned in `_release.py`, and unpacks it into the hook's
@@ -39,12 +39,8 @@ _ARCHITECTURES = {
 }
 
 
-def buff() -> None:
-    _exec(_executable("buff"), sys.argv[1:])
-
-
 def by() -> None:
-    _exec(_executable("by"), sys.argv[1:])
+    _exec(_executable(), sys.argv[1:])
 
 
 def by_check() -> None:
@@ -52,7 +48,7 @@ def by_check() -> None:
     # imports against that one. `uv run` syncs the project's environment and runs `by` in it
     from uv import find_uv_bin
 
-    _exec(find_uv_bin(), ["run", "--quiet", "--", str(_executable("by")), "check", *sys.argv[1:]])
+    _exec(find_uv_bin(), ["run", "--quiet", "--", str(_executable()), "check", *sys.argv[1:]])
 
 
 def _exec(program: str | Path, args: list[str]) -> None:
@@ -62,10 +58,10 @@ def _exec(program: str | Path, args: list[str]) -> None:
     os.execv(program, [str(program), *args])
 
 
-def _executable(name: str) -> Path:
-    """the path of `name` from the pinned release, downloading the release on first use"""
+def _executable() -> Path:
+    """the path of `by` from the pinned release, downloading the release on first use"""
     archive = _archive_name()
-    exe = f"{name}.exe" if archive.endswith(".zip") else name
+    exe = "by.exe" if archive.endswith(".zip") else "by"
     home = Path(sys.prefix) / "share" / "basedpython-prek" / VERSION
     unpacked = home / archive.split(".", 1)[0]
     if not unpacked.is_dir():

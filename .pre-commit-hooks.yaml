@@ -5,23 +5,23 @@
 # `.by` and `.byi` carry no file-type tag, so every hook selects its files by
 # extension rather than by `types`
 
-- id: buff-check
-  name: buff check
-  description: lint basedpython and python sources with buff
-  entry: buff check --force-exclude
+- id: by-lint
+  name: by lint
+  description: lint basedpython and python sources with by
+  entry: by lint --force-exclude
   language: python
   files: \.(by|byi|py|pyi|ipynb)$
   require_serial: true
 
-- id: buff-format
-  name: buff format
-  description: format basedpython and python sources with buff
-  entry: buff format --force-exclude
+- id: by-format
+  name: by format
+  description: format basedpython and python sources with by
+  entry: by format --force-exclude
   language: python
   files: \.(by|byi|py|pyi|ipynb)$
   require_serial: true
 
-# `by` runs in the project's own environment, through `uv run`, so the project's
+# `by check` runs in the project's own environment, through `uv run`, so the project's
 # dependencies resolve
 #
 # a change to one file can cause a diagnostic in another that imports it, and a

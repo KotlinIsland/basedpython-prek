@@ -167,7 +167,7 @@ class Release:
     checksums_url: str
 
     def checksums(self) -> dict[str, str]:
-        """the sha256 of every archive of `buff` and `by` the release's `sha256.sum` lists"""
+        """the sha256 of every archive of `by` the release's `sha256.sum` lists"""
         with urllib.request.urlopen(self.checksums_url, timeout=30) as response:
             lines = response.read().decode().splitlines()
         checksums = {}

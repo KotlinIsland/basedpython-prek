@@ -1,7 +1,7 @@
 # basedpython-prek
 
 [prek](https://github.com/j178/prek) hooks for [basedpython](https://github.com/KotlinIsland/basedpython):
-`buff check`, `buff format` and `by check`, from the prebuilt basedpython release
+`by lint`, `by format` and `by check`, from the prebuilt basedpython release
 
 ```toml
 # prek.toml
@@ -9,8 +9,8 @@
 repo = "https://github.com/KotlinIsland/basedpython-prek"
 rev = "v0.0.9"
 hooks = [
-  { id = "buff-check", args = ["--fix"] },
-  { id = "buff-format" },
+  { id = "by-lint", args = ["--fix"] },
+  { id = "by-format" },
   { id = "by-check" },
 ]
 ```
@@ -23,10 +23,10 @@ a hook's first run downloads that release's build for the platform from the
 sha256 this repository pins for it, and keeps it in the hook's environment, so later runs need no
 network. there are builds for linux (glibc and musl), macos and windows
 
-## buff
+## by lint and by format
 
-`buff-check` and `buff-format` read `.by`, `.byi`, `.py`, `.pyi` and `.ipynb` files. run
-`buff-check` with `--fix` before `buff-format`, since a fix can leave code that needs formatting
+`by-lint` and `by-format` read `.by`, `.byi`, `.py`, `.pyi` and `.ipynb` files. run
+`by-lint` with `--fix` before `by-format`, since a fix can leave code that needs formatting
 
 ## by check
 

@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   # each runner downloads the archive its platform resolves to, from the release `_release.py`
-  # pins, and runs both executables and the `by-check` entry from it
+  # pins, and runs `by` and the `by-check` entry from it
   hooks:
     strategy:
       fail-fast: false
@@ -26,11 +26,12 @@ jobs:
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
-      - name: run buff and by
+      - name: run by
         shell: bash
         run: |
-          uvx --from . buff --version
           uvx --from . by --version
+          uvx --from . by lint --help
+          uvx --from . by format --help
 
       - name: run by-check on a project
         shell: bash
@@ -52,7 +53,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: run buff and by on alpine
+      - name: run by on alpine
         run: |
           docker run --rm --volume "$PWD:/repo" ghcr.io/astral-sh/uv:alpine \
-            sh -c 'uvx --from /repo buff --version && uvx --from /repo by --version'
+            sh -c 'uvx --from /repo by --version && uvx --from /repo by lint --help'
